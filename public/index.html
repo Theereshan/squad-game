@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQUAD GAME 🎮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── JOIN SCREEN ─────────────────────────────────────── -->
+    <div id="screen-join" class="screen active">
+      <div class="join-bg"></div>
+      <div class="join-container">
+        <div class="logo">
+          <span class="logo-sq">SQUAD</span>
+          <span class="logo-gm">GAME</span>
+          <div class="logo-tag">team building • for humans</div>
+        </div>
+
+        <div class="card" id="join-card">
+          <div class="tab-row">
+            <button class="tab active" data-tab="join">Join Game</button>
+            <button class="tab" data-tab="create">Host Game</button>
+          </div>
+
+          <div id="tab-join">
+            <label class="field-label">Your Name</label>
+            <input id="join-name" class="input" type="text" placeholder="e.g. Alex" maxlength="20" autocomplete="off" />
+            <label class="field-label">Game Code</label>
+            <input id="join-code" class="input code-input" type="text" placeholder="ABC123" maxlength="6" autocomplete="off" />
+            <button id="btn-join" class="btn btn-primary">JOIN →</button>
+          </div>
+
+          <div id="tab-create" style="display:none">
+            <label class="field-label">Your Name (Host)</label>
+            <input id="create-name" class="input" type="text" placeholder="e.g. Jordan" maxlength="20" autocomplete="off" />
+            <button id="btn-create" class="btn btn-accent">CREATE GAME →</button>
+          </div>
+
+          <div id="join-error" class="error-msg" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LOBBY SCREEN ────────────────────────────────────── -->
+    <div id="screen-lobby" class="screen">
+      <div class="top-bar">
+        <div class="game-code-display">
+          <span class="code-label">GAME CODE</span>
+          <span id="lobby-code" class="code-value"></span>
+        </div>
+        <div class="round-info" id="lobby-round-info"></div>
+      </div>
+      <div class="lobby-body">
+        <div class="lobby-header">
+          <h2>Waiting for players…</h2>
+          <p id="lobby-hosted-by"></p>
+        </div>
+        <div id="player-grid" class="player-grid"></div>
+        <div class="lobby-footer">
+          <button id="btn-start" class="btn btn-primary" style="display:none">START GAME ▶</button>
+          <p id="waiting-msg" class="waiting-msg">Waiting for the host to start…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GAME SCREEN ─────────────────────────────────────── -->
+    <div id="screen-game" class="screen">
+      <div class="top-bar">
+        <div class="round-badge" id="game-round-badge">Round 1</div>
+        <div class="mode-badge" id="game-mode-badge">MOST LIKELY</div>
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="game-body">
+        <!-- QUESTION PHASE -->
+        <div id="phase-question" class="phase">
+          <div class="prompt-card">
+            <div class="prompt-mode-tag" id="q-mode-tag"></div>
+            <p id="q-prompt" class="prompt-text"></p>
+          </div>
+          <div id="q-options" class="q-options"></div>
+          <div id="q-text-area" style="display:none">
+            <textarea id="q-text-input" class="textarea" placeholder="Type your answer…" maxlength="150" rows="3"></textarea>
+            <div class="char-count"><span id="char-left">150</span> chars left</div>
+            <button id="btn-submit-text" class="btn btn-primary">SUBMIT ✓</button>
+          </div>
+          <div id="q-submitted-msg" class="submitted-msg" style="display:none">
+            ✅ Answer submitted! Waiting for others…
+            <div id="q-progress-txt" class="progress-txt"></div>
+          </div>
+        </div>
+
+        <!-- VOTING PHASE -->
+        <div id="phase-vote" class="phase" style="display:none">
+          <div class="prompt-card small">
+            <p id="v-prompt" class="prompt-text small"></p>
+          </div>
+          <h3 class="vote-heading" id="v-heading">Cast your vote</h3>
+          <div id="v-options" class="v-options"></div>
+          <div id="v-submitted-msg" class="submitted-msg" style="display:none">
+            🗳️ Vote cast! Waiting for others…
+            <div id="v-progress-txt" class="progress-txt"></div>
+          </div>
+        </div>
+
+        <!-- RESULTS PHASE -->
+        <div id="phase-results" class="phase" style="display:none">
+          <div id="results-content"></div>
+          <div class="leaderboard-preview">
+            <h3>🏆 Leaderboard</h3>
+            <div id="results-leaderboard"></div>
+          </div>
+          <button id="btn-next-round" class="btn btn-primary" style="display:none">NEXT ROUND →</button>
+          <button id="btn-end-game" class="btn btn-ghost" style="display:none">End Game</button>
+          <p id="waiting-next" class="waiting-msg" style="display:none">Waiting for host to continue…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── END SCREEN ──────────────────────────────────────── -->
+    <div id="screen-end" class="screen">
+      <div class="end-body">
+        <div class="trophy-anim">🏆</div>
+        <h1 class="end-title">GAME OVER</h1>
+        <div id="final-leaderboard" class="final-leaderboard"></div>
+        <button id="btn-play-again" class="btn btn-primary">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <!-- ── TOAST ───────────────────────────────────────────── -->
+    <div id="toast-container"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
